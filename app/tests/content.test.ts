@@ -18,11 +18,12 @@ const requiredNewStories = [
   'ST-HOT-SPRING', 'ST-TAKEOUT-BOX', 'ST-GLASS-JAR', 'ST-NIGHT-MEASURE',
   'ST-WEDDING-TAPE', 'ST-EXTRA-TEETH',
   'ST-HIGH-BEAMS', 'ST-SHORT-RINGS', 'ST-DOOR-HOOK',
+  'ST-GRAZING', 'ST-GREEN-TEETH', 'ST-DRY-PASSENGER', 'ST-APPLAUSE',
 ];
 
-test('题库包含原有 3 题和新增 73 题，每道新题都有来源记录', () => {
-  assert.equal(STORIES.length, 76);
-  assert.equal(DARK_STORIES.length, 73);
+test('题库包含原有 3 题和新增 77 题，每道新题都有来源记录', () => {
+  assert.equal(STORIES.length, 80);
+  assert.equal(DARK_STORIES.length, 77);
   assert.doesNotThrow(() => validateStories(STORIES));
   for (const storyId of requiredNewStories) assert.ok(STORIES.some((story) => story.storyId === storyId), storyId);
   for (const story of DARK_STORIES) {
@@ -40,7 +41,7 @@ test('题库包含原有 3 题和新增 73 题，每道新题都有来源记录'
   for (const storyId of Object.keys(CONTENT_SOURCES)) assert.ok(DARK_STORIES.some((story) => story.storyId === storyId), `多余来源 ${storyId}`);
 });
 
-test('76 道题的 rubric 均能确定性地得到满分，公开卡片不泄露汤底', () => {
+test('80 道题的 rubric 均能确定性地得到满分，公开卡片不泄露汤底', () => {
   const seaStory = STORIES.find((story) => story.storyId === 'ST-SEA');
   assert.ok(seaStory);
   assert.equal(seaStory.path.some((item) => item.includes('汤面')), false, 'ST-SEA path 不应含“汤面”');
@@ -112,6 +113,10 @@ test('76 道题的 rubric 均能确定性地得到满分，公开卡片不泄露
 
   // 真人自然作答回归样例：不照抄官方汤底也应稳定高分/满分
   const naturalCases: Array<[string, string]> = [
+    ['ST-GRAZING', '女邻居受伤了，爬过草坪到门口撞门求救'],
+    ['ST-GREEN-TEETH', '停尸房的守卫梦游时啃尸体，牙上沾了荧光粉'],
+    ['ST-DRY-PASSENGER', '四个人抬着有盖的棺材，里面是死人'],
+    ['ST-APPLAUSE', '我是盲人，断粮后说好各砍一只手，结果只砍了我的手'],
     ['ST-HIGH-BEAMS', '后座藏着持刀的人，货车司机闪灯提醒我，把那个人吓得缩回去'],
     ['ST-SHORT-RINGS', '我是保姆，长铃才是外线，短铃是内线，陌生人在屋里'],
     ['ST-DOOR-HOOK', '逃犯用钩子勾住门把手，车一开就把钩子拽掉了'],
