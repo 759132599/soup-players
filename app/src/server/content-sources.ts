@@ -120,4 +120,22 @@ export const CONTENT_SOURCES: Record<string, ContentSource[]> = {
   'ST-NIGHT-MEASURE': [ORIGINAL],
   'ST-WEDDING-TAPE': [ORIGINAL],
   'ST-EXTRA-TEETH': [ORIGINAL],
+  'ST-HIGH-BEAMS': [{
+    label: 'Wikipedia：Killer in the backseat（都市传说）',
+    url: 'https://en.wikipedia.org/wiki/Killer_in_the_backseat',
+    accessedAt: '2026-12-29',
+    rightsStatus: 'internal-play-license-review-pending',
+  }],
+  'ST-SHORT-RINGS': [{
+    label: 'Wikipedia：The babysitter and the man upstairs（都市传说）',
+    url: 'https://en.wikipedia.org/wiki/The_babysitter_and_the_man_upstairs',
+    accessedAt: '2026-12-29',
+    rightsStatus: 'internal-play-license-review-pending',
+  }],
+  'ST-DOOR-HOOK': [{
+    label: 'Wikipedia：The Hook（都市传说）',
+    url: 'https://en.wikipedia.org/wiki/The_Hook',
+    accessedAt: '2026-12-29',
+    rightsStatus: 'internal-play-license-review-pending',
+  }],
 };
